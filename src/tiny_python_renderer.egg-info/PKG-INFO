@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: tiny-python-renderer
+Version: 0.1.0
+Summary: A tiny educational software rasterizer scaffold.
+Requires-Python: >=3.10
+Requires-Dist: Pillow
