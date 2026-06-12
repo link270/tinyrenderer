@@ -3,6 +3,7 @@ from __future__ import annotations
 from PIL import Image
 
 from tiny_renderer.color import BLACK, Color
+from tiny_renderer.math3d import Point
 
 
 class Framebuffer:
@@ -19,18 +20,18 @@ class Framebuffer:
     def clear(self, color: Color) -> None:
         self.pixels = [color for _ in range(self.width * self.height)]
 
-    def in_bounds(self, x: int, y: int) -> bool:
-        return 0 <= x < self.width and 0 <= y < self.height
+    def in_bounds(self, point: Point) -> bool:
+        return 0 <= point.x < self.width and 0 <= point.y < self.height
 
-    def set_pixel(self, x: int, y: int, color: Color) -> None:
-        if not self.in_bounds(x, y):
+    def set_pixel(self, point: Point, color: Color) -> None:
+        if not self.in_bounds(point):
             return
-        self.pixels[self._index(x, y)] = color
+        self.pixels[self._index(point)] = color
 
-    def get_pixel(self, x: int, y: int) -> Color:
-        if not self.in_bounds(x, y):
-            raise IndexError(f"pixel coordinate out of bounds: ({x}, {y})")
-        return self.pixels[self._index(x, y)]
+    def get_pixel(self, point: Point) -> Color:
+        if not self.in_bounds(point):
+            raise IndexError(f"pixel coordinate out of bounds: ({point.x}, {point.y})")
+        return self.pixels[self._index(point)]
 
     def save_png(self, path: str) -> None:
         image = Image.new("RGBA", (self.width, self.height))
@@ -38,9 +39,9 @@ class Framebuffer:
         for y in range(self.height):
             pillow_y = self.height - 1 - y
             for x in range(self.width):
-                image.putpixel((x, pillow_y), self.get_pixel(x, y).to_rgba_tuple())
+                image.putpixel((x, pillow_y), self.get_pixel(Point(x, y)).to_rgba_tuple())
 
         image.save(path)
 
-    def _index(self, x: int, y: int) -> int:
-        return y * self.width + x
+    def _index(self, point: Point) -> int:
+        return point.y * self.width + point.x

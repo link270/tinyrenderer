@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from tiny_renderer.color import Color
+
 
 @dataclass
 class VertexInput:
@@ -19,8 +21,8 @@ class FragmentInput:
 
 
 class BaseShader:
-    def vertex(self, vertex_input):
+    def vertex(self, vertex_input: VertexInput) -> VertexOutput:
         raise NotImplementedError("Vertex shader behavior is intentionally left for you to implement.")
 
-    def fragment(self, fragment_input):
+    def fragment(self, fragment_input: FragmentInput) -> Color:
         raise NotImplementedError("Fragment shader behavior is intentionally left for you to implement.")
